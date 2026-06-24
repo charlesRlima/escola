@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Pagamentos</title>
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <main class="container">
+            <form class="formulario" id="pagamentoForm" action="/cadastro-pagamentos" method="post">
+                <h1>Cadastro de Pagamentos</h1>
+
+                <label for="matricula_professor">Matrícula do Professor</label>
+                <input type="number" id="matricula_professor" name="matricula_professor" required>
+
+                <label for="horas_trabalhadas">Horas Trabalhadas</label>
+                <input type="number" id="horas_trabalhadas" name="horas_trabalhadas" step="0.01" min="0" required>
+
+                <label for="valor_hora">Valor da Hora</label>
+                <input type="number" id="valor_hora" name="valor_hora" step="0.01" min="0" required>
+
+                <label for="data_pagamento">Data do Pagamento</label>
+                <input type="date" id="data_pagamento" name="data_pagamento" required>
+
+                <label for="salario">Salário</label>
+                <input type="number" id="salario" name="salario" step="0.01" readonly>
+
+                <button type="submit">Cadastrar Pagamento</button>
+            </form>
+        </main>
+    </div>
+    <script>
+        const horasInput = document.getElementById('horas_trabalhadas');
+        const valorInput = document.getElementById('valor_hora');
+        const salarioInput = document.getElementById('salario');
+
+        function atualizarSalario() {
+            const horas = parseFloat(horasInput.value) || 0;
+            const valor = parseFloat(valorInput.value) || 0;
+            salarioInput.value = (horas * valor).toFixed(2);
+        }
+
+        horasInput.addEventListener('input', atualizarSalario);
+        valorInput.addEventListener('input', atualizarSalario);
+
+        document.getElementById('pagamentoForm').addEventListener('submit', function (event) {
+            if (!horasInput.value || !valorInput.value) {
+                event.preventDefault();
+                atualizarSalario();
+            }
+        });
+
+        const parametros = new URLSearchParams(window.location.search);
+
+        if (parametros.get("sucesso") === "true") {
+            alert("Pagamento cadastrado com sucesso!");
+        }
+    </script>
+</body>
+
+</html>
